@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+KR:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display:  "Noto Sans KR", 'Inter', sans-serif;
+  --breakpoint-3xl: 1920px;
+  --color-primary: rgba(255, 227, 244, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: transparent;
+    color: #000000;
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 5px;
+  }
+
+  /* Firefox Scollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) transparent;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+  
+  /* Hide Scrollbar for Carousel */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Font Family */
+  .instrument-serif-regular {
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  /* Animation Keyframes */
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes scale {
+    0% {
+      transform: scale(1);
+    }
+    
+    50% {
+      transform: scale(0.88);
+    }
+    
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Utility Classes */
+  .animate-pin-slow {
+    animation: spin 8s linear infinite;
+  }
+  .animate-scale-slow {
+    animation: scale 3s ease-in-out infinite;
+  }
+
+  .bg-primary {
+    background: var(--color-primary);
+  }
+}
