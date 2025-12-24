@@ -1,10 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+KR:wght@100..900&display=swap');
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+KR:wght@100..900&display=swap');
+@import 'tailwindcss';
 
 @theme {
-  --font-display:  "Noto Sans KR", 'Inter', sans-serif;
+  --font-display: 'Noto Sans KR', 'Inter', sans-serif;
   --breakpoint-3xl: 1920px;
+  --one-unit: 1cqw;
+  --browser-zoom: 1;
+  --text-primary: rgba(255, 199, 233, 1);
   --color-primary: rgba(255, 227, 244, 1);
+  --scrollbar-width: 10px;
+  --spx-stopper-max: 9999px;
+  --spx-stopper-min: 0px;
+  --variables-container: 1920px;
+  --section-max-width: var(--variables-container);
+  --full-viewport: 100 * var(--one-unit) * var(--browser-zoom);
+  --scaling-factor: clamp(
+    var(--spx-stopper-min),
+    var(--full-viewport),
+    min(var(--spx-stopper-max), var(--section-max-width))
+  );
+  --theme-spx-ratio: var(--scaling-factor) / 1280;
 }
 
 @layer base {
@@ -12,6 +27,7 @@
     font-family: var(--font-display);
     font-optical-sizing: auto;
     scroll-behavior: smooth;
+    min-width: 360px;
   }
 
   body {
@@ -20,6 +36,7 @@
     background-color: transparent;
     color: #000000;
     overflow-x: hidden;
+    min-width: 360px;
   }
 
   /* Custom Scrollbar */
@@ -43,7 +60,7 @@
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
   }
-  
+
   /* Hide Scrollbar for Carousel */
   .hide-scrollbar {
     -ms-overflow-style: none;
@@ -56,7 +73,12 @@
 
   /* Font Family */
   .instrument-serif-regular {
-    font-family: "Instrument Serif", serif;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+  .alex-brush-regular {
+    font-family: 'Alex Brush', cursive;
     font-weight: 400;
     font-style: normal;
   }
@@ -66,7 +88,7 @@
     from {
       transform: rotate(0deg);
     }
-    
+
     to {
       transform: rotate(360deg);
     }
@@ -75,11 +97,11 @@
     0% {
       transform: scale(1);
     }
-    
+
     50% {
       transform: scale(0.88);
     }
-    
+
     100% {
       transform: scale(1);
     }
@@ -95,5 +117,27 @@
 
   .bg-primary {
     background: var(--color-primary);
+  }
+  .text-title {
+    position: relative;
+    line-height: 1;
+    font-size: max(70px, min(300px, calc(220 * var(--theme-spx-ratio))));
+    will-change: transform;
+  }
+  .text-title span {
+    position: absolute;
+    top: clamp(-4.5px, -0.234vw, -0.5px);
+    left: clamp(-7.2px, -0.376vw, -0.5px);
+    color: var(--text-primary);
+    --text-shadow: 0px 0px transparent;
+    --text-outline: clamp(0.5px, 0.052vw, 1px) 0px 0px #000,
+      clamp(-1px, -0.052vw, -0.5px) 0px 0px #000,
+      0px clamp(0.5px, 0.052vw, 1px) 0px #000,
+      0px clamp(-1px, -0.052vw, -0.5px) 0px #000;
+    text-shadow: var(--text-outline, 0 0 transparent),
+      var(--text-shadow, 0 0 transparent);
+  }
+  .text-primary {
+    color: var(--text-primary);
   }
 }

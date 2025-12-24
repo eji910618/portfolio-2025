@@ -22,12 +22,7 @@ const Smile = ({ className }) => {
         xmlns="http://www.w3.org/2000/svg" 
         viewBox="0 0 103 101" height="101" width="103" 
         data-type="ugc" role="presentation" aria-hidden="true"
-        className={`fixed pointer-events-none z-20 w-[4.3%] ${className}`}
-        style={{
-          top: randomStyle.top,
-          left: randomStyle.left
-        }}
-        >
+        className={`absolute pointer-events-none z-20 w-[4.3%] ${className}`}>
         <g>
             <path fill="#FFED91" d="M99.33 50.793c0 26.15-21.2 47.34-47.34 47.34s-47.34-21.2-47.34-47.34 21.2-47.34 47.34-47.34 47.34 21.2 47.34 47.34"></path>
             <path stroke-width="2" stroke="#000000" d="M98.33 50.793c0 25.6-20.75 46.34-46.34 46.34S5.65 76.383 5.65 50.793 26.4 4.453 51.99 4.453s46.34 20.75 46.34 46.34Z" fill="none"></path>
